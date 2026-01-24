@@ -288,6 +288,18 @@ exports.submitExam = async (req, res) => {
 
     const exam = await Exam.findById(submission.examId);
 
+    // Time enforcement
+    const now = Date.now();
+    const startTime = new Date(submission.startTime).getTime();
+    const timeTaken = now - startTime;
+    const allowedTime = exam.duration * 60 * 1000;
+
+    let autoSubmitted = false;
+      if (timeTaken > allowedTime) {
+    autoSubmitted = true;
+  }
+
+
     // Calculate marks
     let totalMarksObtained = 0;
     let answersWithMarks = [];
